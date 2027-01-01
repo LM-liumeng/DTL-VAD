@@ -1,0 +1,45 @@
+{
+  "classes": {
+    "ucf": [
+      "Normal",
+      "Abuse",
+      "Arrest",
+      "Arson",
+      "Assault",
+      "Burglary",
+      "Explosion",
+      "Fighting",
+      "RoadAccidents",
+      "Robbery",
+      "Shooting",
+      "Shoplifting",
+      "Stealing",
+      "Vandalism"
+    ],
+    "xd": [
+      "Normal",
+      "Fighting",
+      "Shooting",
+      "Riot",
+      "Abuse",
+      "Car accident",
+      "Explosion"
+    ]
+  },
+  "splits": {
+    "ucf": {
+      "standard": [1, 4, 5, 8, 9, 12],
+      "A": [2, 5, 6, 7, 8, 11],
+      "B": [3, 4, 9, 10, 12, 13]
+    },
+    "xd": {
+      "standard": [1, 2, 5],
+      "A": [3, 4, 6],
+      "B": [2, 3, 5]
+    }
+  },
+  "cross_dataset_aliases": {
+    "RoadAccidents": "accident",
+    "Car accident": "accident"
+  }
+}

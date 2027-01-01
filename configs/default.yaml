@@ -1,0 +1,83 @@
+# DTL-VAD Default Configuration (Paper Reproduction)
+# Learned parameters beyond frozen CLIP ViT-B/16: 418,468
+
+backbone:
+  model: "CLIP ViT-B/16"
+  crop: "single-crop"
+  frame_stride: 16
+  feature_dim: 512
+
+sampling:
+  num_bins: 64
+  train_offset: 0.5
+  test_views: 5
+  test_offsets: [0.1, 0.3, 0.5, 0.7, 0.9]
+
+architecture:
+  shared_query:
+    dilations: [1, 4, 12]
+    key_dim: 8
+    alpha: 5.0
+    beta: 3.0
+    top_k: 8
+  scoring_mil:
+    hidden_width: 96
+    dilations: []
+    dropout: 0.2
+    top_k: 8
+  localization_mil:
+    hidden_width: 128
+    dilations: [1, 3]
+    dropout: 0.2
+    multiscale_windows: [1, 3, 7]
+    top_k: 5
+  context_encoder:
+    hidden_width: 96
+    dilations: [1, 3, 7]
+    num_heads: 4
+    dropout: 0.1
+    top_k_prior: 5
+
+cross_video_matching:
+  supervision: "matched" # "video" | "plain" | "matched"
+  num_peers: 6
+  scales: [1, 4, 16]
+  tau: 0.04
+
+training:
+  seeds: [11, 22, 33]
+  default_seed: 11
+  query:
+    optimizer: "AdamW"
+    epochs: 16
+    batch_size: 48
+    lr: 2.0e-3
+    weight_decay: 1.0e-2
+    grad_clip: 2.0
+  visual_heads:
+    optimizer: "AdamW"
+    epochs: 18
+    batch_size: 64
+    lr: 2.0e-3
+    weight_decay: 1.0e-2
+    hybrid_normal_pool: true
+    aux_seen_ce_weight: 0.2
+    grad_clip: 1.0
+  context_presence:
+    optimizer: "AdamW"
+    epochs: 4
+    batch_size: 24
+    lr: 2.0e-4
+    weight_decay: 0.1
+    grad_clip: 1.0
+
+fusion:
+  duration_debiasing: true
+  mass_matching: true
+  normal_sigma_threshold: 3.0
+  local_score_weight: 0.5
+
+evaluation:
+  bootstrap_resamples: 500
+  bootstrap_seed: 171
+  ci_percentiles: [2.5, 97.5]

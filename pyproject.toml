@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dtlvad"
+version = "1.0.0"
+description = "DTL-VAD: Open-Vocabulary Video Anomaly Detection with Decoupled Temporal Localization"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.23",
+    "scikit-learn>=1.2",
+    "torch>=2.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+clip = ["open_clip_torch>=2.20"]
+
+[tool.setuptools.packages.find]
+include = ["dtlvad*"]
